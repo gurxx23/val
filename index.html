@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine? 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #ffd6eb, #ffcce6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Smooth Fade */
+.fade {
+    animation: fadeIn 0.8s ease forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    font-size: 18px;
+    animation: float 6s linear infinite;
+    opacity: 0.6;
+}
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    width: 100%;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#yesBtn {
+    background: linear-gradient(45deg, #ff4da6, #c94dff);
+    color: white;
+}
+
+#noBtn {
+    background: grey;
+    color: white;
+}
+
+#clickMeBtn {
+    background: linear-gradient(45deg, #ff4da6, #ff85c1);
+    color: white;
+}
+
+/* Letter Card */
+.letter-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    max-width: 600px;
+    width: 100%;
+}
+
+/* Glowing Name */
+.glow-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: #ff4da6;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow {
+    from { text-shadow: 0 0 5px #ff80bf, 0 0 10px #ff99cc; }
+    to { text-shadow: 0 0 20px #ff1a8c, 0 0 30px #ff4da6; }
+}
+
+.letter-card h2 {
+    color: #ff4da6;
+}
+
+.letter-card p {
+    font-size: 1rem;
+    line-height: 1.8;
+    text-align: left;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .glow-name { font-size: 2.2rem; }
+    .letter-card { padding: 20px; }
+    .letter-card p { font-size: 0.95rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container fade" id="content">
+    <h1>Will you be my Valentine? 💌</h1>
+    <div id="message"></div>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes! 💖</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let message = document.getElementById("message");
+let content = document.getElementById("content");
+let music = document.getElementById("bgMusic");
+
+let scale = 1;
+
+let playfulMessages = [
+    "Are you sure? 🥺",
+    "Really really sure? 😢",
+    "Think again! 💕",
+    "I'll give you chocolates 🍫",
+    "What if I say please? 🙏",
+    "Don't break my heart 💔",
+    "You're too cute to say no! 😘",
+    "Last chance... 😏"
+];
+
+let clickCount = 0;
+
+noBtn.addEventListener("click", function() {
+    scale *= 1.2;
+    yesBtn.style.transform = "scale(" + scale + ")";
+    message.textContent = playfulMessages[clickCount % playfulMessages.length];
+    clickCount++;
+});
+
+yesBtn.addEventListener("click", function() {
+
+    confetti({
+        particleCount: 250,
+        spread: 120,
+        origin: { y: 0.6 }
+    });
+
+    content.classList.remove("fade");
+    void content.offsetWidth;
+    content.classList.add("fade");
+
+    content.innerHTML = `
+        <h1>Yayyyyy!! 💖✨</h1>
+        <p>You just made me the happiest person 😍</p>
+        <button id="clickMeBtn">Click Me 💌</button>
+    `;
+
+    document.getElementById("clickMeBtn").addEventListener("click", showLetter);
+});
+
+function showLetter() {
+
+    music.play(); // now works (after user click)
+
+    content.classList.remove("fade");
+    void content.offsetWidth;
+    content.classList.add("fade");
+
+    content.innerHTML = `
+        <div class="letter-card">
+            <div class="glow-name">Nithyashree 💖</div>
+            <h2>En varameyy 💎</h2>
+
+            <p>
+            Itha na sollalama nu la therla irunthalum solra happy valentine my valentine 💌. 
+            Already nee nariya traumas laa face pannita enaku theriyu nee evlo kasta paatutu iruka nu 
+            adhuku oru solution ahh eppoumeyy na irupe. En nalla mudinja alaviku una sirika vechi happy ahh pathukiraa. 
+            Na summa sollala eppoum even indha world ye unaku opposite ahh irunthalum indha guru eppoum un side la irupan 
+            saavura varaikum eppoumeyy adha marandhuradha 🫂. <br><br>
+
+            Enaku theriyu unaku ena pudikum nu ana adhukine la na una compel or force la panna mata 
+            enna accept pannu nu la adhu fulla un decision dha but en love ahh eppoumeyy un ta kammichutey dha irupan 🫶🏻. 
+            Even namba commit analum ippo na epdi irukan no apdiye dha irupan. 
+            Enaku theriyu already namba sollikama committed dha nu 🫣😁. 
+            Seri pothum romba blade podura laa… <br><br>
+
+            As always <br>
+            Love you core dii thangameyy 💗🫂
+            </p>
+        </div>
+    `;
+}
+
+/* Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
